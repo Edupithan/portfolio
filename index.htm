@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paulo Eduardo Pithan - Currículo e Projetos</title>
+<style>
+    /* Site/Currículo projetado para divulgação. */
+    /* Portfólio pessoal - Paulo Pithan */
+    /* edupithan@gmail.com */
+  html, body { margin:0; height:100%; background:#d9d9d9; overflow:hidden; }
+  /* Escalado para caber na janela */
+  #stage {
+    position:absolute; left:50%; top:50%;
+    width:1704px; height:1177px;
+    transform-origin:center center;
+    /* fundo do modelo; o degradê abaixo é só reserva */
+    background:
+      url("img/fundo.jpg") center / 100% 100% no-repeat,
+      linear-gradient(180deg, #ffffff 0%, #f1f1f1 55%, #dedede 100%);
+    border:2px solid #000; box-sizing:border-box; overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+  }
+
+  /* ---------- Foto circular ---------- */
+  #foto-btn {
+    position:absolute; left:55px; top:50px; width:312px; height:312px;
+    border-radius:50%; border:3px solid #1f3fa0; overflow:hidden; cursor:pointer;
+    padding:0; background:#cfd8e8; box-sizing:border-box;
+    transition:transform .2s, box-shadow .2s;
+  }
+  #foto-btn:hover { transform:scale(1.03); box-shadow:0 0 18px rgba(31,63,160,.55); }
+  #foto-btn img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; display:block; }
+
+  /* ---------- Título ---------- */
+  h1.nome {
+    position:absolute; left:404px; top:48px; margin:0;
+    font-family:"Times New Roman", Times, serif; font-weight:700; font-size:73px;
+    letter-spacing:1px; color:#000; white-space:nowrap;
+  }
+  p.sub {
+	position:absolute;
+	left:405px;
+	top:138px;
+	margin:0;
+	font-size:23px;
+	color:#111;
+	white-space:nowrap;
+	height: 58px;
+}
+
+  h2.projetos {
+    position:absolute; left: 165px; top:434px; margin:0;
+    font-family:"Georgia","Times New Roman",serif; font-style:italic; font-weight:700;
+    font-size:32px; color:#0d4fa3;  letter-spacing:1.5px;
+  }
+
+  /* ---------- Círculo central: Currículo Vitae ---------- */
+  #cv-btn {
+    position:absolute; left:240px; top:698px; width:250px; height:250px; border-radius:50%;
+    border:0; cursor:pointer; padding:0;
+    background:linear-gradient(135deg,#00c3ff 0%, #0a3a8c 45%, #001a4d 100%);
+    box-shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+  #cv-btn span {
+    position:absolute; inset:14px; border-radius:50%; background:#fff;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:"Georgia","Times New Roman",serif; font-weight:700; font-size:38px; line-height:1.15;
+    color:#0b2a78; letter-spacing:1px;
+  }
+  /* sem efeito hover de propósito */
+
+  /* ---------- Pentágonos (hover abre o painel lateral) ---------- */
+  .pent {
+    position:absolute; width:176px; height:168px; cursor:pointer;
+    clip-path:polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
+    background:#111; transition:transform .18s, filter .18s;
+  }
+  .pent .fill { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; font-size:16px; text-align:center; padding:30px 24px 10px; box-sizing:border-box; }
+  .pent img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .pent:hover, .pent.ativo { transform:scale(1.1); filter:brightness(1.15) drop-shadow(0 0 6px #0d4fa3); z-index:5; }
+  /* contorno preto (como no modelo) */
+  .pent-wrap { position:absolute; width:176px; height:168px; filter:drop-shadow(0 0 0 #000); }
+  .pent-wrap::before { content:""; position:absolute; inset:0; background:#000;
+    clip-path:polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+  .pent-wrap .pent { inset:0; left:0; top:0; clip-path:polygon(50% 1%, 99% 38%, 81.5% 99%, 18.5% 99%, 1% 38%); }
+
+  /* ordem horária: 1 (topo-esq) > 2 (topo-dir) > 3 (direita) > 4 (baixo-dir) > 5 (baixo) > 6 (baixo-esq) > 7 (esquerda) */
+  #p1{left:177px;top:515px} #p2{left:387px;top:515px} #p3{left:521px;top:668px}
+  #p4{left:465px;top:860px} #p5{left:277px;top:965px} #p6{left:89px;top:860px}
+  #p7{left:37px;top:663px}
+  .pent-wrap .pent { position:absolute; }
+
+  /* ---------- Painel lateral (cantos arredondados) ---------- */
+  #painel {
+    position:absolute; left:772px; top:221px; width:875px; height:908px;
+    border:3px solid #000; border-radius:46px; background:#f5f5f5; box-sizing:border-box;
+    overflow:hidden;
+    display:none;               /* escondido ao carregar o site */
+  }
+  #painel.aberto { display:block; }   /* aparece só com o mouse sobre um polígono */
+  #painel iframe { width:100%; height:100%; border:0; display:block; background:#fff; }
+
+  /* ---------- Modais ---------- */
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.65); display:none; align-items:center; justify-content:center; z-index:100; }
+  .modal.aberto { display:flex; }
+  .caixa { position:relative; background:#fff; border-radius:18px; box-shadow:0 10px 40px rgba(0,0,0,.6); overflow:hidden; }
+  #modal-foto .caixa { height:92vh; aspect-ratio:1/1; max-width:96vw; }
+  #modal-foto img { width:100%; height:100%; object-fit:cover; display:block; }
+  #modal-cv .caixa { width:min(92vw,1100px); height:90vh; }
+  #modal-cv iframe { width:100%; height:100%; border:0; }
+  .fechar {
+    position:absolute; top:12px; right:14px; width:42px; height:42px; border-radius:50%;
+    border:2px solid #fff; background:rgba(0,0,0,.75); color:#fff; font-size:26px; line-height:1;
+    cursor:pointer; z-index:5; display:flex; align-items:center; justify-content:center;
+  }
+  .fechar:hover { background:#c00; }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <!-- Foto circular: abre quadro grande -->
+  <button id="foto-btn" type="button" aria-label="Ampliar foto de Paulo Eduardo Pithan">
+    <img src="img/foto.jpg" alt="Paulo Eduardo Pithan">
+  </button>
+
+  <h1 class="nome">Paulo Eduardo Pithan</h1>
+  <p class="sub">Quality Assurance (QA)<br>
+   Customer Support - Design - Hardware/Software - Trainning - DEV</p>
+
+  <h2 class="projetos">Últimos Projetos (2026) </h2>
+
+  <!-- 7 polígonos -->
+  <div class="pent-wrap" id="p1"><div class="pent" data-projeto="projeto1.htm"><div class="fill" style="background:linear-gradient(#4a6fd8,#eaf1ff 50%,#fff);color:#1a3b9a">Projeto 1</div><img src="img/projeto1.png" alt="Projeto 1" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p2"><div class="pent" data-projeto="projeto2.htm"><div class="fill" style="background:linear-gradient(#0b1f2f,#0f3a4a)">Projeto 2</div><img src="img/projeto2.png" alt="Projeto 2" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p3"><div class="pent" data-projeto="projeto3.htm"><div class="fill" style="background:linear-gradient(#000,#1b1b1b)">Projeto 3</div><img src="img/projeto3.png" alt="Projeto 3" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p4"><div class="pent" data-projeto="projeto4.htm"><div class="fill" style="background:linear-gradient(#0a0f1e,#16213a)">Projeto 4</div><img src="img/projeto4.png" alt="Projeto 4" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p5"><div class="pent" data-projeto="projeto5.htm"><div class="fill" style="background:linear-gradient(#0a0f1e,#201a3a)">Projeto 5</div><img src="img/projeto5.png" alt="Projeto 5" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p6"><div class="pent" data-projeto="projeto6.htm"><div class="fill" style="background:linear-gradient(#0a0f1e,#12203b)">Projeto 6</div><img src="img/projeto6.png" alt="Projeto 6" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p7"><div class="pent" data-projeto="projeto7.htm"><div class="fill" style="background:linear-gradient(#ff6a1a,#fff 60%);color:#a33">Projeto 7</div><img src="img/projeto7.png" alt="Projeto 7" onerror="this.remove()"></div></div>
+
+  <!-- Círculo central (sem hover): abre curriculo.htm -->
+  <button id="cv-btn" type="button" aria-label="Abrir Currículo Vitae"><span>Currículo<br>Vitae</span></button>
+
+  <!-- Painel lateral -->
+  <div id="painel">
+    <iframe id="painel-frame" title="Projeto"></iframe>
+  </div>
+</div>
+
+<!-- Modal da foto -->
+<div class="modal" id="modal-foto">
+  <div class="caixa">
+    <button class="fechar" type="button" id="fechar-foto" aria-label="Fechar foto">&times;</button>
+    <img src="img/foto-grande.jpg" alt="Paulo Eduardo Pithan no escritório" onerror="this.onerror=null;this.src='img/foto.jpg'">
+  </div>
+</div>
+
+<!-- Modal do currículo -->
+<div class="modal" id="modal-cv">
+  <div class="caixa">
+    <button class="fechar" type="button" id="fechar-cv" aria-label="Fechar currículo">&times;</button>
+    <iframe id="cv-frame" title="Currículo Vitae"></iframe>
+  </div>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  function ajustar() {
+    var s = Math.min(window.innerWidth / 1704, window.innerHeight / 1177);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', ajustar); ajustar();
+
+  /* Foto */
+  var mf = document.getElementById('modal-foto');
+  document.getElementById('foto-btn').onclick = function () { mf.classList.add('aberto'); };
+  document.getElementById('fechar-foto').onclick = function () { mf.classList.remove('aberto'); };
+  mf.addEventListener('click', function (e) { if (e.target === mf) mf.classList.remove('aberto'); });
+
+  /* Currículo */
+  var mc = document.getElementById('modal-cv'), cvf = document.getElementById('cv-frame');
+  document.getElementById('cv-btn').onclick = function () { cvf.src = 'curriculo.htm'; mc.classList.add('aberto'); };
+  function fecharCv() { mc.classList.remove('aberto'); cvf.removeAttribute('src'); }
+  document.getElementById('fechar-cv').onclick = fecharCv;
+  mc.addEventListener('click', function (e) { if (e.target === mc) fecharCv(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { mf.classList.remove('aberto'); fecharCv(); }
+  });
+
+  /* Hover nos polígonos -> painel lateral */
+  var painel = document.getElementById('painel'), pf = document.getElementById('painel-frame');
+  var pents = document.querySelectorAll('.pent'), atual = null, t = null;
+  function abrir(el) {
+    clearTimeout(t);
+    var url = el.getAttribute('data-projeto');
+    if (atual !== url) { pf.src = url; atual = url; }
+    pents.forEach(function (p) { p.classList.toggle('ativo', p === el); });
+    painel.classList.add('aberto');
+  }
+  function agendarFechar() {
+    t = setTimeout(function () {
+      painel.classList.remove('aberto'); atual = null; pf.removeAttribute('src');
+      pents.forEach(function (p) { p.classList.remove('ativo'); });
+    }, 350);
+  }
+  pents.forEach(function (p) {
+    p.addEventListener('mouseenter', function () { abrir(p); });
+    p.addEventListener('mouseleave', agendarFechar);
+    p.addEventListener('click', function () { abrir(p); }); /* toque em celulares */
+  });
+  painel.addEventListener('mouseenter', function () { clearTimeout(t); });
+  painel.addEventListener('mouseleave', agendarFechar);
+})();
+</script>
+</body>
+</html>
