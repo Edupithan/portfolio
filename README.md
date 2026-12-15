@@ -9,8 +9,9 @@ Todo o conteúdo do Portfólio é propriedade intelectual de PAULO PITHAN.
 
 É proibido o uso e divulgação de terceiros, para fins próprios e particulares.
 
+
 Contatos:
 
-edupithan@gmail.com  -  +55 54 98124 4372 
+contato@paulopithan.com - edupithan@gmail.com  -  +55 54 98124 4372 
 
 
