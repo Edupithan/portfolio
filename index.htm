@@ -116,13 +116,81 @@
     cursor:pointer; z-index:5; display:flex; align-items:center; justify-content:center;
   }
   .fechar:hover { background:#c00; }
-.pent1 {    position:absolute; width:176px; height:168px; cursor:pointer;
-    clip-path:polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
-    background:#111; transition:transform .18s, filter .18s;
-}
+
+  /* No computador estes elementos não interferem no layout */
+  #roda-area, #roda { display:contents; }
+  #painel-fechar { display:none; }
+
+  /* ========== CELULAR E TABLET EM PÉ ========== */
+  @media (max-width:900px), (orientation:portrait) and (max-width:1100px), (pointer:coarse) and (max-height:600px) {
+    html, body { height:auto; min-height:100%; overflow:auto; }
+    #stage {
+      position:static; width:auto; height:auto; min-height:100vh; border:0;
+      display:flex; flex-direction:column; align-items:center; text-align:center;
+      padding:24px 16px 32px; overflow:visible;
+      background:linear-gradient(180deg,#fff 0%,#f1f1f1 55%,#dedede 100%);
+    }
+    #foto-btn { position:static; width:170px; height:170px; flex:none; }
+    h1.nome { position:static; margin-top:16px; font-size:clamp(28px,8.5vw,48px); white-space:normal; }
+    p.sub { position:static; height:auto; margin-top:8px; font-size:15px; line-height:1.5; white-space:normal; }
+    h2.projetos { position:static; margin:28px 0 14px; font-size:23px; }
+
+    /* Mesma roda de polígonos, reduzida para caber na tela */
+    #roda-area { display:block; position:relative; flex:none;
+      width:calc(670px * var(--k,.5)); height:calc(628px * var(--k,.5)); }
+    #roda { display:block; position:absolute; left:0; top:0; width:670px; height:628px;
+      transform-origin:0 0; transform:scale(var(--k,.5)); }
+    /* desloca as posições originais para o canto da roda */
+    #roda > * { margin:-510px 0 0 -32px; }
+    .pent .fill { font-size:24px; }
+
+    /* Projeto abre em tela cheia */
+    #painel { position:fixed; inset:0; width:auto; height:auto; border:0; border-radius:0;
+      z-index:90; padding-top:56px; background:#0b2a78; }
+    #painel-fechar { display:block; position:absolute; top:8px; left:12px; height:40px; padding:0 18px;
+      border:2px solid #fff; border-radius:20px; background:transparent; color:#fff;
+      font-size:16px; font-weight:700; cursor:pointer; }
+
+    #modal-foto .caixa { width:94vw; height:auto; max-height:90vh; }
+    #modal-cv .caixa { width:96vw; height:92vh; height:92dvh; }
+  }
 </style>
 </head>
 <body>
+
+<div id="stage">
+  <!-- Foto circular: abre quadro grande -->
+  <button id="foto-btn" type="button" aria-label="Ampliar foto de Paulo Eduardo Pithan">
+    <img src="img/foto.jpg" alt="Paulo Eduardo Pithan">
+  </button>
+
+  <h1 class="nome">Paulo Eduardo Pithan</h1>
+  <p class="sub">Quality Assurance (QA)<br>
+   Customer Support - Design - Hardware/Software - Trainning - DEV</p>
+
+  <h2 class="projetos">Últimos Projetos (2026) </h2>
+
+  <!-- 7 polígonos -->
+  <div id="roda-area"><div id="roda">
+  <div class="pent-wrap" id="p1"><div class="pent" data-projeto="projeto1.htm"><div class="fill" style="background:linear-gradient(#4a6fd8,#eaf1ff 50%,#fff);color:#1a3b9a">Projeto 1</div><img src="img/projeto1.png" alt="Projeto 1" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p2"><div class="pent" data-projeto="projeto2.htm"><div class="fill" style="background:linear-gradient(#0b1f2f,#0f3a4a)">Projeto 2</div><img src="img/projeto2.png" alt="Projeto 2" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p3"><div class="pent" data-projeto="projeto3.htm"><div class="fill" style="background:linear-gradient(#000,#1b1b1b)">Projeto 3</div><img src="img/projeto3.png" alt="Projeto 3" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p4"><div class="pent" data-projeto="projeto4.htm"><div class="fill" style="background:linear-gradient(#0a0f1e,#16213a)">Projeto 4</div><img src="img/projeto4.png" alt="Projeto 4" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p5"><div class="pent" data-projeto="projeto5.htm"><div class="fill" style="background:linear-gradient(#0a0f1e,#201a3a)">Projeto 5</div><img src="img/projeto5.png" alt="Projeto 5" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p6"><div class="pent" data-projeto="projeto6.htm"><div class="fill" style="background:linear-gradient(#0a0f1e,#12203b)">Projeto 6</div><img src="img/projeto6.png" alt="Projeto 6" onerror="this.remove()"></div></div>
+  <div class="pent-wrap" id="p7"><div class="pent" data-projeto="projeto7.htm"><div class="fill" style="background:linear-gradient(#ff6a1a,#fff 60%);color:#a33">Projeto 7</div><img src="img/projeto7.png" alt="Projeto 7" onerror="this.remove()"></div></div>
+
+  <!-- Círculo central (sem hover): abre curriculo.htm -->
+  <button id="cv-btn" type="button" aria-label="Abrir Currículo Vitae"><span>Currículo<br>Vitae</span></button>
+  </div></div>
+
+  <!-- Painel lateral -->
+  <div id="painel">
+    <button type="button" id="painel-fechar">&larr; Voltar</button>
+    <iframe id="painel-frame" title="Projeto"></iframe>
+  </div>
+</div>
+
 <!-- Modal da foto -->
 <div class="modal" id="modal-foto">
   <div class="caixa">
@@ -142,7 +210,14 @@
 <script>
 (function () {
   var stage = document.getElementById('stage');
+  var celular = window.matchMedia('(max-width:900px), (orientation:portrait) and (max-width:1100px), (pointer:coarse) and (max-height:600px)');
   function ajustar() {
+    if (celular.matches) {
+      stage.style.transform = 'none';
+      var k = Math.min((document.documentElement.clientWidth - 24) / 670, 0.8);
+      stage.style.setProperty('--k', k);
+      return;
+    }
     var s = Math.min(window.innerWidth / 1704, window.innerHeight / 1177);
     stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
   }
@@ -175,14 +250,19 @@
     pents.forEach(function (p) { p.classList.toggle('ativo', p === el); });
     painel.classList.add('aberto');
   }
-  function agendarFechar() {
-    t = setTimeout(function () {
-      painel.classList.remove('aberto'); atual = null; pf.removeAttribute('src');
-      pents.forEach(function (p) { p.classList.remove('ativo'); });
-    }, 350);
+  function fecharPainel() {
+    clearTimeout(t);
+    painel.classList.remove('aberto'); atual = null; pf.removeAttribute('src');
+    pents.forEach(function (p) { p.classList.remove('ativo'); });
   }
+  function agendarFechar() {
+    if (celular.matches) return; /* no celular fecha só pelo botão Voltar */
+    clearTimeout(t);
+    t = setTimeout(fecharPainel, 350);
+  }
+  document.getElementById('painel-fechar').onclick = fecharPainel;
   pents.forEach(function (p) {
-    p.addEventListener('mouseenter', function () { abrir(p); });
+    p.addEventListener('mouseenter', function () { if (!celular.matches) abrir(p); }); /* no celular, só no toque */
     p.addEventListener('mouseleave', agendarFechar);
     p.addEventListener('click', function () { abrir(p); }); /* toque em celulares */
   });
@@ -190,56 +270,5 @@
   painel.addEventListener('mouseleave', agendarFechar);
 })();
 </script>
-<div id="stage">
-  <!-- Foto circular: abre quadro grande -->
-  <button id="foto-btn" type="button" aria-label="Ampliar foto de Paulo Eduardo Pithan"> <img src="img/foto.jpg" alt="Paulo Eduardo Pithan"> </button>
-  <h1 class="nome">Paulo Eduardo Pithan</h1>
-  <p class="sub">Quality Assurance (QA)<br>
-    Customer Support - Design - Hardware/Software - Training - DEV</p>
-  <h2 class="projetos">Últimos Projetos (2026) </h2>
-  <!-- 7 polígonos -->
-  <div class="pent-wrap" id="p1">
-    <div class="pent1" data-projeto="projeto1.htm">
-      <div class="fill" style="background:linear-gradient(#4a6fd8,#eaf1ff 50%,#fff);color:#1a3b9a">Projeto 1</div>
-      <img src="img/projeto1.png" alt="Projeto 1" onerror="this.remove()"></div>
-  </div>
-  <div class="pent-wrap" id="p2">
-    <div class="pent1" data-projeto="projeto2.htm">
-      <div class="fill" style="background:linear-gradient(#0b1f2f,#0f3a4a)">Projeto 2</div>
-      <img src="img/projeto2.png" alt="Projeto 2" onerror="this.remove()"></div>
-  </div>
-  <div class="pent-wrap" id="p3">
-    <div class="pent1" data-projeto="projeto3.htm">
-      <div class="fill" style="background:linear-gradient(#000,#1b1b1b)">Projeto 3</div>
-      <img src="img/projeto3.png" alt="Projeto 3" onerror="this.remove()"></div>
-  </div>
-  <div class="pent-wrap" id="p4">
-    <div class="pent1" data-projeto="projeto4.htm">
-      <div class="fill" style="background:linear-gradient(#0a0f1e,#16213a)">Projeto 4</div>
-      <img src="img/projeto4.png" alt="Projeto 4" onerror="this.remove()"></div>
-  </div>
-  <div class="pent-wrap" id="p5">
-    <div class="pent1" data-projeto="projeto5.htm">
-      <div class="fill" style="background:linear-gradient(#0a0f1e,#201a3a)">Projeto 5</div>
-      <img src="img/projeto5.png" alt="Projeto 5" onerror="this.remove()"></div>
-  </div>
-  <div class="pent-wrap" id="p6">
-    <div class="pent1" data-projeto="projeto6.htm">
-      <div class="fill" style="background:linear-gradient(#0a0f1e,#12203b)">Projeto 6</div>
-      <img src="img/projeto6.png" alt="Projeto 6" onerror="this.remove()"></div>
-  </div>
-  <div class="pent-wrap" id="p7">
-    <div class="pent1" data-projeto="projeto7.htm">
-      <div class="fill" style="background:linear-gradient(#ff6a1a,#fff 60%);color:#a33">Projeto 7</div>
-      <img src="img/projeto7.png" alt="Projeto 7" onerror="this.remove()"></div>
-  </div>
-  <!-- Círculo central (sem hover): abre curriculo.htm -->
-  <button id="cv-btn" type="button" aria-label="Abrir Currículo Vitae"><span>Currículo<br>
-    Vitae</span></button>
-  <!-- Painel lateral -->
-  <div id="painel">
-    <iframe id="painel-frame" title="Projeto"></iframe>
-  </div>
-</div>
 </body>
 </html>
