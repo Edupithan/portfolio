@@ -116,40 +116,13 @@
     cursor:pointer; z-index:5; display:flex; align-items:center; justify-content:center;
   }
   .fechar:hover { background:#c00; }
+.pent1 {    position:absolute; width:176px; height:168px; cursor:pointer;
+    clip-path:polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
+    background:#111; transition:transform .18s, filter .18s;
+}
 </style>
 </head>
 <body>
-
-<div id="stage">
-  <!-- Foto circular: abre quadro grande -->
-  <button id="foto-btn" type="button" aria-label="Ampliar foto de Paulo Eduardo Pithan">
-    <img src="img/foto.jpg" alt="Paulo Eduardo Pithan">
-  </button>
-
-  <h1 class="nome">Paulo Eduardo Pithan</h1>
-  <p class="sub">Quality Assurance (QA)<br>
-   Customer Support - Design - Hardware/Software - Trainning - DEV</p>
-
-  <h2 class="projetos">Últimos Projetos (2026) </h2>
-
-  <!-- 7 polígonos -->
-  <div class="pent-wrap" id="p1"><div class="pent" data-projeto="projeto1.htm"><div class="fill" style="background:linear-gradient(#4a6fd8,#eaf1ff 50%,#fff);color:#1a3b9a">Projeto 1</div><img src="img/projeto1.png" alt="Projeto 1" onerror="this.remove()"></div></div>
-  <div class="pent-wrap" id="p2"><div class="pent" data-projeto="projeto2.htm"><div class="fill" style="background:linear-gradient(#0b1f2f,#0f3a4a)">Projeto 2</div><img src="img/projeto2.png" alt="Projeto 2" onerror="this.remove()"></div></div>
-  <div class="pent-wrap" id="p3"><div class="pent" data-projeto="projeto3.htm"><div class="fill" style="background:linear-gradient(#000,#1b1b1b)">Projeto 3</div><img src="img/projeto3.png" alt="Projeto 3" onerror="this.remove()"></div></div>
-  <div class="pent-wrap" id="p4"><div class="pent" data-projeto="projeto4.htm"><div class="fill" style="background:linear-gradient(#0a0f1e,#16213a)">Projeto 4</div><img src="img/projeto4.png" alt="Projeto 4" onerror="this.remove()"></div></div>
-  <div class="pent-wrap" id="p5"><div class="pent" data-projeto="projeto5.htm"><div class="fill" style="background:linear-gradient(#0a0f1e,#201a3a)">Projeto 5</div><img src="img/projeto5.png" alt="Projeto 5" onerror="this.remove()"></div></div>
-  <div class="pent-wrap" id="p6"><div class="pent" data-projeto="projeto6.htm"><div class="fill" style="background:linear-gradient(#0a0f1e,#12203b)">Projeto 6</div><img src="img/projeto6.png" alt="Projeto 6" onerror="this.remove()"></div></div>
-  <div class="pent-wrap" id="p7"><div class="pent" data-projeto="projeto7.htm"><div class="fill" style="background:linear-gradient(#ff6a1a,#fff 60%);color:#a33">Projeto 7</div><img src="img/projeto7.png" alt="Projeto 7" onerror="this.remove()"></div></div>
-
-  <!-- Círculo central (sem hover): abre curriculo.htm -->
-  <button id="cv-btn" type="button" aria-label="Abrir Currículo Vitae"><span>Currículo<br>Vitae</span></button>
-
-  <!-- Painel lateral -->
-  <div id="painel">
-    <iframe id="painel-frame" title="Projeto"></iframe>
-  </div>
-</div>
-
 <!-- Modal da foto -->
 <div class="modal" id="modal-foto">
   <div class="caixa">
@@ -217,5 +190,56 @@
   painel.addEventListener('mouseleave', agendarFechar);
 })();
 </script>
+<div id="stage">
+  <!-- Foto circular: abre quadro grande -->
+  <button id="foto-btn" type="button" aria-label="Ampliar foto de Paulo Eduardo Pithan"> <img src="img/foto.jpg" alt="Paulo Eduardo Pithan"> </button>
+  <h1 class="nome">Paulo Eduardo Pithan</h1>
+  <p class="sub">Quality Assurance (QA)<br>
+    Customer Support - Design - Hardware/Software - Training - DEV</p>
+  <h2 class="projetos">Últimos Projetos (2026) </h2>
+  <!-- 7 polígonos -->
+  <div class="pent-wrap" id="p1">
+    <div class="pent1" data-projeto="projeto1.htm">
+      <div class="fill" style="background:linear-gradient(#4a6fd8,#eaf1ff 50%,#fff);color:#1a3b9a">Projeto 1</div>
+      <img src="img/projeto1.png" alt="Projeto 1" onerror="this.remove()"></div>
+  </div>
+  <div class="pent-wrap" id="p2">
+    <div class="pent1" data-projeto="projeto2.htm">
+      <div class="fill" style="background:linear-gradient(#0b1f2f,#0f3a4a)">Projeto 2</div>
+      <img src="img/projeto2.png" alt="Projeto 2" onerror="this.remove()"></div>
+  </div>
+  <div class="pent-wrap" id="p3">
+    <div class="pent1" data-projeto="projeto3.htm">
+      <div class="fill" style="background:linear-gradient(#000,#1b1b1b)">Projeto 3</div>
+      <img src="img/projeto3.png" alt="Projeto 3" onerror="this.remove()"></div>
+  </div>
+  <div class="pent-wrap" id="p4">
+    <div class="pent1" data-projeto="projeto4.htm">
+      <div class="fill" style="background:linear-gradient(#0a0f1e,#16213a)">Projeto 4</div>
+      <img src="img/projeto4.png" alt="Projeto 4" onerror="this.remove()"></div>
+  </div>
+  <div class="pent-wrap" id="p5">
+    <div class="pent1" data-projeto="projeto5.htm">
+      <div class="fill" style="background:linear-gradient(#0a0f1e,#201a3a)">Projeto 5</div>
+      <img src="img/projeto5.png" alt="Projeto 5" onerror="this.remove()"></div>
+  </div>
+  <div class="pent-wrap" id="p6">
+    <div class="pent1" data-projeto="projeto6.htm">
+      <div class="fill" style="background:linear-gradient(#0a0f1e,#12203b)">Projeto 6</div>
+      <img src="img/projeto6.png" alt="Projeto 6" onerror="this.remove()"></div>
+  </div>
+  <div class="pent-wrap" id="p7">
+    <div class="pent1" data-projeto="projeto7.htm">
+      <div class="fill" style="background:linear-gradient(#ff6a1a,#fff 60%);color:#a33">Projeto 7</div>
+      <img src="img/projeto7.png" alt="Projeto 7" onerror="this.remove()"></div>
+  </div>
+  <!-- Círculo central (sem hover): abre curriculo.htm -->
+  <button id="cv-btn" type="button" aria-label="Abrir Currículo Vitae"><span>Currículo<br>
+    Vitae</span></button>
+  <!-- Painel lateral -->
+  <div id="painel">
+    <iframe id="painel-frame" title="Projeto"></iframe>
+  </div>
+</div>
 </body>
 </html>
